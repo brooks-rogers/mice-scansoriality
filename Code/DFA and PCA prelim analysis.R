@@ -61,7 +61,7 @@ ggplot(scores, aes(x = LD1, y = LD2, color = genus_species)) +
 
 #DFA for indices only
 
-dfa_index_vars<-c("OLI","HPI","IM","HIND","MANUS","PES", "TAIL")
+dfa_index_vars<-c("OLI","HPI","IM","HIND","MANUS","PES") #Removed TAIL 10/7
 
 dfa_index_dat<- dat |>select(catalog, genus_species, all_of(dfa_index_vars))|>
   drop_na()
@@ -96,7 +96,7 @@ ggplot(scores.index, aes(x = LD1, y = LD2, color = genus_species)) +
 
 #Combined DFA for LSR's and Indices
 
-dfa_all_vars<- c("lsHl", "lsUl", "lsUol", "lsRl", "lsFl", "lsTl", "lsPpl","OLI","HPI","IM","HIND","MANUS","PES", "TAIL")
+dfa_all_vars<- c("lsHl", "lsUl", "lsUol", "lsRl", "lsFl", "lsTl", "lsPpl","OLI","HPI","IM","HIND","MANUS","PES")
 
 dfa_all_dat<- dat |> select(catalog, genus_species, all_of(dfa_all_vars)) |>
   drop_na()
@@ -169,7 +169,7 @@ ggplot(scores.lsrpca, aes(x = PC1, y = PC2, color = genus_species)) +
 
 #PCA for indices only
 
-pca_index_vars <- c("OLI","HPI","IM","HIND","MANUS","PES", "TAIL")
+pca_index_vars <- c("OLI","HPI","IM","HIND","MANUS","PES") #Removed TAIL 10/7
 
 dat |>
   summarise(across(all_of(pca_index_vars), ~ sum(!is.na(.x)))) |>
@@ -201,7 +201,7 @@ ggplot(scores.indexpca, aes(x = PC1, y = PC2, color = genus_species)) +
 
 #PCA combined LSR and index
 
-pca_all_vars<- c("OLI","HPI","IM","HIND","MANUS","PES", "TAIL","lsHl", "lsUl", "lsUol", "lsFl","lsPpl")
+pca_all_vars<- c("OLI","HPI","IM","HIND","MANUS","PES","lsHl", "lsUl", "lsUol", "lsFl","lsPpl")
 #Still lacking lsTl and lsRl for the reasons notated above
 
 pca_all_dat<- dat |> select(catalog, genus_species, all_of(pca_all_vars))|>drop_na()
